@@ -1,0 +1,22 @@
+name: me
+
+services:
+  me:
+    build: .
+    image: me:latest
+    container_name: me
+    restart: unless-stopped
+    # No ports: only caddy-public reaches this container, at me:8080.
+    networks:
+      - public-me
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  public-me:
+    external: true
