@@ -1,10 +1,10 @@
-naportfolio: portfolio
+name: portfolio
 
 services:
   portfolio:
     build: .
     image: portfolio:latest
-    container_naportfolio: portfolio
+    container_name: portfolio
     restart: unless-stopped
     # No ports: only caddy-public reaches this container, at portfolio:8080.
     networks:
